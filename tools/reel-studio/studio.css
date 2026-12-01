@@ -1,0 +1,54 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #251814; background: #f6efe6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.shell { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+header { padding: 1rem 0; background: #47151b; color: #fff2e2; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; }
+main { padding: 2rem 0 3rem; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.35rem; }
+h1 { margin: 0; font: 700 clamp(2.2rem, 5vw, 3.6rem)/1 Georgia, serif; letter-spacing: -.04em; }
+h2 { margin: 0; font-size: 1rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.panel, .review { padding: clamp(.9rem, 2vw, 1.3rem); border: 1px solid #decabd; background: #fffaf3; border-radius: .7rem; }
+.panel { margin-bottom: .75rem; }
+.panel h2 { margin-bottom: .75rem; }
+.panel-heading, .field-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .75rem; }
+.panel-heading { margin-bottom: .65rem; }
+.panel-heading h2 { margin: 0; }
+output, .drop span { color: #68544a; font-size: .8rem; }
+.drop { padding: .75rem; border: 1px dashed #af8377; border-radius: .45rem; }
+.drop.is-over { background: #f2dfd6; border-color: #64272d; }
+.drop input { border: 0; background: transparent; padding: .1rem 0; }
+::file-selector-button { cursor: pointer; min-height: 2.75rem; margin-right: .6rem; padding-inline: .75rem; border: 1px solid #af8377; border-radius: .35rem; background: #fffaf3; color: #64272d; font: inherit; }
+input[type=range] { accent-color: #64272d; min-height: 2.75rem; }
+audio { width: 100%; margin-bottom: .6rem; }
+.visually-hidden { position: absolute; width: 1px !important; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.panel-heading:focus-within .import { outline: 3px solid #96613d; outline-offset: 2px; }
+.field { display: grid; gap: .45rem; margin-bottom: 1rem; min-width: 0; }
+label { font-size: .9rem; font-weight: 650; }
+textarea, select, input:not([type=checkbox]) { min-width: 0; width: 100%; font: inherit; padding: .65rem; color: inherit; background: #fff; border: 1px solid #bda393; border-radius: .35rem; }
+textarea { resize: vertical; font-family: "Nirmala UI", "Noto Sans Telugu", system-ui, sans-serif; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.check { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .7rem; }
+button, .button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .55rem .9rem; border-radius: .35rem; border: 1px solid #64272d; background: #64272d; color: #fff8ed; font: 650 .9rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { filter: brightness(.9); }
+button:disabled { opacity: .55; cursor: wait; }
+.secondary { background: transparent; color: #64272d; }
+:focus-visible { outline: 3px solid #96613d; outline-offset: 2px; }
+#status { margin: .7rem 0; min-height: 1.5rem; font-size: .9rem; }
+.review { position: sticky; top: 1rem; }
+.review-heading { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .7rem; }
+.review-heading span { color: #68544a; font-size: .8rem; }
+.screen { position: relative; overflow: hidden; width: min(100%, 19rem, 49vh); margin-inline: auto; aspect-ratio: 9 / 16; background: #211815; border-radius: .45rem; }
+#draft, #result, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.media { position: absolute; top: 27.65625%; height: 46.71875%; width: 100%; background: #000; }
+.media video, .media img { width: 100%; height: 100%; object-fit: cover; }
+#play { display: flex; margin: .7rem auto 0; }
+.jump { display: none; }
+@media (max-width: 680px) {
+  .workspace { grid-template-columns: 1fr; }
+  .review { position: static; }
+  .jump { display: inline-flex; }
+  .review .jump { display: flex; margin: .65rem auto 0; width: fit-content; }
+}

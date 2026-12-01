@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Studio · Open Vaartha</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <header><div class="shell"><span>Open Vaartha</span></div></header>
+  <main class="shell">
+    <div class="page-heading"><h1>Reel Studio</h1><a class="jump button secondary" href="#preview-title">Jump to preview</a></div>
+    <div class="workspace">
+      <form id="editor">
+        <section class="panel" aria-labelledby="copy-title">
+        <div class="panel-heading"><h2 id="copy-title">Story copy</h2><label for="story" class="button secondary import">Import JSON</label><input id="story" class="visually-hidden" type="file" accept=".json,application/json"></div>
+        <div class="field"><div class="field-heading"><label for="headline">Headline</label><output id="headline-count" for="headline">0 / 240</output></div><textarea id="headline" rows="3" maxlength="240" required></textarea></div>
+        <div class="field"><div class="field-heading"><label for="summary">Summary</label><output id="summary-count" for="summary">0 / 400</output></div><textarea id="summary" rows="4" maxlength="400" required></textarea></div>
+        </section>
+        <section class="panel" aria-labelledby="media-title">
+        <h2 id="media-title">Picture &amp; timing</h2>
+        <div class="field drop"><label for="media">Photo or video</label><input type="file" id="media" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.m4v" required><span>Drop a file here or browse · up to 75 MB</span></div>
+        <div class="options">
+          <div class="field"><label for="duration">Maximum seconds</label><input id="duration" type="number" min="1" max="90" step="0.1" value="28.1" required></div>
+          <div class="field"><label for="fit">Media framing</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show whole media</option></select></div>
+        </div>
+        </section>
+        <section class="panel" aria-labelledby="audio-title">
+        <h2 id="audio-title">Sound</h2>
+        <label class="check"><input type="checkbox" id="mute"> Mute original video audio</label>
+        <div class="field drop"><label for="audio">Custom audio (optional)</label><input type="file" id="audio" accept=".mp3,.wav,.m4a,.aac"><span>Drop a file here or browse · up to 10 MB</span></div>
+        <div id="audio-tools" hidden>
+          <div class="field"><div class="field-heading"><label for="audio-volume">Custom track volume</label><output id="audio-level" for="audio-volume">35%</output></div><input id="audio-volume" type="range" value="35" min="0" max="100" step="1"></div>
+          <audio id="audio-preview" controls preload="metadata" aria-label="Audition custom audio"></audio>
+          <button id="remove-audio" class="secondary" type="button">Remove custom audio</button>
+        </div>
+        </section>
+        <div class="actions"><button type="submit" id="render">Render MP4</button><a id="download" class="button secondary" download="open-vaartha-reel.mp4" hidden>Download MP4</a></div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <section aria-labelledby="preview-title" class="review">
+        <div class="review-heading"><h2 id="preview-title" tabindex="-1">Preview</h2><span id="preview-state">Draft · 720 × 1280</span></div>
+        <div class="screen">
+          <div id="draft">
+            <div class="media"><video id="source-video" playsinline hidden></video><img id="source-photo" alt="" hidden></div>
+            <canvas id="artwork" width="720" height="1280" aria-label="Draft reel artwork"></canvas>
+          </div>
+          <video id="result" controls playsinline hidden aria-label="Rendered reel"></video>
+        </div>
+        <button id="play" class="secondary" type="button" hidden>Play source video</button>
+        <a class="jump button secondary" href="#headline">Back to editing</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

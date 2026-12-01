@@ -167,6 +167,23 @@ services:
     networks:
       - dokploy-network
 
+  reel-studio:
+    build: ./tools/reel-studio
+    environment:
+      REEL_PUBLIC_ORIGIN: ${REEL_PUBLIC_ORIGIN:-}
+      REEL_USERNAME: ${REEL_USERNAME:-}
+      REEL_PASSWORD: ${REEL_PASSWORD:-}
+    expose:
+      - "4317"
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 768M
+
 # MongoDB and Redis are external managed services — configured via MONGODB_URL
 # and REDIS_URL in .env. They are intentionally not run as containers here.
 
